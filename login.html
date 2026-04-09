@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Login</h2>
+
+            
+            <form id="loginForm" onsubmit="redirectToIndex(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+                    <span class="invalid-feedback"></span>
+                </div>    
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                    <span class="invalid-feedback"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" class="btn" value="Login">
+                </div>
+                <div class="form-links">
+                    <p>New user? <a href="register.html">Register now</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        function redirectToIndex(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const username = document.querySelector('input[name="username"]').value;
+            const password = document.querySelector('input[name="password"]').value;
+            
+            // Simple validation
+            if (username && password) {
+                // Store user session
+                sessionStorage.setItem('loggedInUser', username);
+                sessionStorage.setItem('isLoggedIn', 'true');
+                
+                // Redirect to index page
+                window.location.href = 'index.html';
+            } else {
+                // Show error if fields are empty
+                const alert = document.querySelector('.alert');
+                alert.className = 'alert alert-danger';
+                alert.textContent = 'Please enter both username and password';
+            }
+        }
+    </script>
+</body>
+</html>

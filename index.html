@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Digital Library</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Dashboard</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="ebooks.html">E-Books</a></li>
+                    <li><a href="my_collection.html">My Collection</a></li>
+                    <li><a href="transactions.html">Transactions</a></li>
+                    <li class="dropdown">
+                        <a href="#" id="userDropdown">User</a>
+                        <div class="dropdown-content">
+                            <a href="profile.html">Profile</a>
+                            <a href="#" id="logoutLink">Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        
+        <div class="dashboard">
+            <h1>Welcome to Digital Library System</h1>
+            <p>Your gateway to a world of knowledge and learning resources.</p>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Books Collection</h3>
+                    <p>Browse our extensive collection of physical books available for borrowing.</p>
+                    <a href="books.html" class="btn">Browse Books</a>
+                </div>
+                
+                <div class="card">
+                    <h3>E-Books Library</h3>
+                    <p>Access digital books instantly - read online or download for offline reading.</p>
+                    <a href="ebooks.html" class="btn">Browse E-Books</a>
+                </div>
+                
+                <div class="card">
+                    <h3>My Collection</h3>
+                    <p>View your borrowed books and reading history.</p>
+                    <a href="my_collection.html" class="btn">View Collection</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Transactions</h3>
+                    <p>Manage your borrowing history and current loans.</p>
+                    <a href="transactions.html" class="btn">View Transactions</a>
+                </div>
+            </div>
+            
+            <div class="featured-section">
+                <h2>Featured Resources</h2>
+                <div class="featured-grid">
+                    <div class="featured-item">
+                        <img src="https://picsum.photos/seed/featured-book1/250/150.jpg" alt="Featured Book">
+                        <h3>Book of the Week</h3>
+                        <p>"The Digital Age" - A fascinating journey through modern technology</p>
+                    </div>
+                    <div class="featured-item">
+                        <img src="https://picsum.photos/seed/featured-ebook2/250/150.jpg" alt="Featured E-Book">
+                        <h3>E-Book Spotlight</h3>
+                        <p>"Mindful Programming" - Code with clarity and purpose</p>
+                    </div>
+                    <div class="featured-item">
+                        <img src="https://picsum.photos/seed/featured-audio3/250/150.jpg" alt="Featured Audio">
+                        <h3>New Addition</h3>
+                        <p>"Science for Everyone" - Making complex topics simple</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Digital Library System. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Check login status and update UI
+        function updateLoginStatus() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const username = sessionStorage.getItem('loggedInUser');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (isLoggedIn === 'true' && username) {
+                // Update dropdown to show username
+                userDropdown.textContent = username;
+                
+                // Add logout functionality
+                const logoutLink = document.getElementById('logoutLink');
+                logoutLink.onclick = function(e) {
+                    e.preventDefault();
+                    logout();
+                };
+            } else {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            // Clear session storage
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('loggedInUser');
+            
+            // Show logout message
+            showMessage('Logged out successfully!', 'info');
+            
+            // Redirect to login page after a short delay
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1000);
+        }
+        
+        // Show message function
+        function showMessage(message, type = 'info') {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.position = 'fixed';
+            alert.style.top = '20px';
+            alert.style.right = '20px';
+            alert.style.zIndex = '1000';
+            alert.style.maxWidth = '400px';
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateLoginStatus();
+        });
+    </script>
+</body>
+</html>

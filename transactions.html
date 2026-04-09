@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Digital Library</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="ebooks.html">E-Books</a></li>
+                    <li><a href="my_collection.html">My Collection</a></li>
+                    <li><a href="transactions.html" class="active">Transactions</a></li>
+                    <li class="dropdown">
+                        <a href="#" id="userDropdown">User</a>
+                        <div class="dropdown-content">
+                            <a href="profile.html">Profile</a>
+                            <a href="#" id="logoutLink">Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        
+        <h1>Transaction History</h1>
+        
+        <div class="transaction-dashboard">
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Active Loans</h3>
+                    <p>You currently have 2 books borrowed</p>
+                    <a href="my_collection.html" class="btn">View Collection</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Overdue Books</h3>
+                    <p>1 book is overdue for return</p>
+                    <a href="#" class="btn btn-danger">Return Now</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Total Borrowed</h3>
+                    <p>You have borrowed 15 books this month</p>
+                    <a href="#" class="btn btn-secondary">View Statistics</a>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td>Borrowed Book</td>
+                            <td>2024-11-01</td>
+                            <td>2024-12-15</td>
+                            <td>-</td>
+                            <td><span class="status-pending">Active</span></td>
+                            <td>
+                                <a href="#" class="btn btn-small">Renew</a>
+                                <a href="#" class="btn btn-small btn-danger">Return</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#002</td>
+                            <td>Another Borrowed Book</td>
+                            <td>2024-11-05</td>
+                            <td>2024-12-20</td>
+                            <td>-</td>
+                            <td><span class="status-pending">Active</span></td>
+                            <td>
+                                <a href="#" class="btn btn-small">Renew</a>
+                                <a href="#" class="btn btn-small btn-danger">Return</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#003</td>
+                            <td>Previously Read Book</td>
+                            <td>2024-10-15</td>
+                            <td>2024-11-15</td>
+                            <td>2024-11-14</td>
+                            <td><span class="status-success">Returned</span></td>
+                            <td>
+                                <a href="#" class="btn btn-small">Borrow Again</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#004</td>
+                            <td>Overdue Book</td>
+                            <td>2024-10-01</td>
+                            <td>2024-11-01</td>
+                            <td>-</td>
+                            <td><span class="status-text">Overdue</span></td>
+                            <td>
+                                <a href="#" class="btn btn-small btn-danger">Return Now</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Digital Library System. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Renew book functionality
+        function renewBook(bookTitle, button, row) {
+            if (button.disabled) return;
+            
+            const originalText = button.textContent;
+            button.textContent = 'Renewing...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                // Calculate new due date (14 days from now)
+                const newDueDate = new Date();
+                newDueDate.setDate(newDueDate.getDate() + 14);
+                const formattedDate = newDueDate.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+                
+                // Update due date in table
+                const dueDateCell = row.cells[3]; // Due Date column
+                dueDateCell.textContent = formattedDate;
+                dueDateCell.style.color = '#4CAF50';
+                dueDateCell.style.fontWeight = 'bold';
+                
+                showMessage(`"${bookTitle}" has been renewed! New due date: ${formattedDate}`, 'success');
+                button.textContent = 'Renewed';
+                button.className = 'btn btn-small btn-success';
+            }, 1500);
+        }
+        
+        // Return book functionality
+        function returnBook(bookTitle, button, row) {
+            if (button.disabled) return;
+            
+            const originalText = button.textContent;
+            button.textContent = 'Returning...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                // Update return date
+                const returnDateCell = row.cells[4]; // Return Date column
+                const today = new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+                returnDateCell.textContent = today;
+                
+                // Update status
+                const statusCell = row.cells[5]; // Status column
+                statusCell.innerHTML = '<span class="status-success">Returned</span>';
+                
+                // Update buttons
+                const actionCell = row.cells[6]; // Actions column
+                actionCell.innerHTML = '<a href="#" class="btn btn-small">Borrow Again</a>';
+                
+                // Add click handler to new Borrow Again button
+                const borrowAgainBtn = actionCell.querySelector('.btn');
+                borrowAgainBtn.onclick = function(e) {
+                    e.preventDefault();
+                    borrowAgain(bookTitle, this, row);
+                };
+                
+                showMessage(`"${bookTitle}" has been successfully returned!`, 'success');
+                button.textContent = 'Returned';
+                button.className = 'btn btn-small btn-success';
+            }, 1500);
+        }
+        
+        // Borrow Again functionality
+        function borrowAgain(bookTitle, button, row) {
+            if (button.disabled) return;
+            
+            const originalText = button.textContent;
+            button.textContent = 'Processing...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                // Clear return date
+                const returnDateCell = row.cells[4]; // Return Date column
+                returnDateCell.textContent = '-';
+                
+                // Update status
+                const statusCell = row.cells[5]; // Status column
+                statusCell.innerHTML = '<span class="status-pending">Active</span>';
+                
+                // Set new due date
+                const newDueDate = new Date();
+                newDueDate.setDate(newDueDate.getDate() + 14);
+                const formattedDate = newDueDate.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+                
+                const dueDateCell = row.cells[3]; // Due Date column
+                dueDateCell.textContent = formattedDate;
+                dueDateCell.style.color = '';
+                dueDateCell.style.fontWeight = '';
+                
+                // Update buttons
+                const actionCell = row.cells[6]; // Actions column
+                actionCell.innerHTML = '<a href="#" class="btn btn-small">Renew</a> <a href="#" class="btn btn-small btn-danger">Return</a>';
+                
+                // Re-add click handlers
+                const renewBtn = actionCell.querySelector('.btn:not(.btn-danger)');
+                const returnBtn = actionCell.querySelector('.btn-danger');
+                
+                renewBtn.onclick = function(e) {
+                    e.preventDefault();
+                    renewBook(bookTitle, this, row);
+                };
+                
+                returnBtn.onclick = function(e) {
+                    e.preventDefault();
+                    returnBook(bookTitle, this, row);
+                };
+                
+                showMessage(`"${bookTitle}" has been borrowed again!`, 'success');
+            }, 1500);
+        }
+        
+        // Show message function
+        function showMessage(message, type = 'info') {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.position = 'fixed';
+            alert.style.top = '20px';
+            alert.style.right = '20px';
+            alert.style.zIndex = '1000';
+            alert.style.maxWidth = '400px';
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+        
+        // Add click handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check login status first
+            updateLoginStatus();
+            
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const bookTitle = row.cells[1].textContent; // Book Title column
+                const actionCell = row.cells[6]; // Actions column
+                const buttons = actionCell.querySelectorAll('a');
+                
+                buttons.forEach(button => {
+                    if (button.textContent === 'Renew') {
+                        button.onclick = function(e) {
+                            e.preventDefault();
+                            renewBook(bookTitle, this, row);
+                        };
+                    }
+                    
+                    if (button.textContent === 'Return') {
+                        button.onclick = function(e) {
+                            e.preventDefault();
+                            returnBook(bookTitle, this, row);
+                        };
+                    }
+                    
+                    if (button.textContent === 'Borrow Again') {
+                        button.onclick = function(e) {
+                            e.preventDefault();
+                            borrowAgain(bookTitle, this, row);
+                        };
+                    }
+                });
+            });
+        });
+        
+        // Check login status and update UI
+        function updateLoginStatus() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const username = sessionStorage.getItem('loggedInUser');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (isLoggedIn === 'true' && username) {
+                // Update dropdown to show username
+                userDropdown.textContent = username;
+                
+                // Add logout functionality
+                const logoutLink = document.getElementById('logoutLink');
+                logoutLink.onclick = function(e) {
+                    e.preventDefault();
+                    logout();
+                };
+            } else {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            // Clear session storage
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('loggedInUser');
+            
+            // Show logout message
+            showMessage('Logged out successfully!', 'info');
+            
+            // Redirect to login page after a short delay
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

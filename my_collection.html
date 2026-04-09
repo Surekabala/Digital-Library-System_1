@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Collection - Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Digital Library</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="ebooks.html">E-Books</a></li>
+                    <li><a href="my_collection.html" class="active">My Collection</a></li>
+                    <li><a href="transactions.html">Transactions</a></li>
+                    <li class="dropdown">
+                        <a href="#" id="userDropdown">User</a>
+                        <div class="dropdown-content">
+                            <a href="profile.html">Profile</a>
+                            <a href="#" id="logoutLink">Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        
+        <h1>My Collection</h1>
+        
+        <div class="collection-tabs">
+            <button class="tab active">Borrowed Books</button>
+            <button class="tab">Reading History</button>
+            <button class="tab">Favorites</button>
+        </div>
+
+        <div class="collection-section" id="borrowed-section">
+            <h2>Currently Borrowed Books</h2>
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://picsum.photos/seed/borrowed-book1/200/300.jpg" alt="The Great Adventure">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">The Great Adventure</div>
+                        <div class="book-author">by Sarah Johnson</div>
+                        <div class="book-due-date">Due Date: 2024-12-15</div>
+                        <a href="#" class="btn">Renew</a>
+                        <a href="#" class="btn btn-secondary">Return</a>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://picsum.photos/seed/borrowed-book2/200/300.jpg" alt="Mindful Living">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">Mindful Living</div>
+                        <div class="book-author">by Michael Chen</div>
+                        <div class="book-due-date">Due Date: 2024-12-20</div>
+                        <a href="#" class="btn">Renew</a>
+                        <a href="#" class="btn btn-secondary">Return</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="collection-section">
+            <h2>Reading History</h2>
+            <div class="history-list">
+                <div class="history-item">
+                    <div class="history-info">
+                        <h3>Previously Read Book</h3>
+                        <p>by Book Author</p>
+                        <span class="history-date">Read: Nov 15, 2024</span>
+                    </div>
+                    <div class="history-actions">
+                        <a href="#" class="btn btn-small">Borrow Again</a>
+                    </div>
+                </div>
+                
+                <div class="history-item">
+                    <div class="history-info">
+                        <h3>Another Previous Book</h3>
+                        <p>by Another Author</p>
+                        <span class="history-date">Read: Oct 28, 2024</span>
+                    </div>
+                    <div class="history-actions">
+                        <a href="#" class="btn btn-small">Borrow Again</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="collection-section" id="favorites-section">
+            <h2>Favorite Books</h2>
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://picsum.photos/seed/favorite-book1/200/300.jpg" alt="Midnight Mystery">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">Midnight Mystery</div>
+                        <div class="book-author">by Jessica Lee</div>
+                        <div class="book-genre">Mystery</div>
+                        <a href="#" class="btn">Borrow</a>
+                        <a href="#" class="btn btn-danger">Remove from Favorites</a>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://picsum.photos/seed/favorite-book2/200/300.jpg" alt="Ancient Civilizations">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">Ancient Civilizations</div>
+                        <div class="book-author">by Robert Martinez</div>
+                        <div class="book-genre">History</div>
+                        <a href="#" class="btn">Borrow</a>
+                        <a href="#" class="btn btn-danger">Remove from Favorites</a>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://picsum.photos/seed/favorite-book3/200/300.jpg" alt="Digital Learning Guide">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">Digital Learning Guide</div>
+                        <div class="book-author">by Dr. Patricia Green</div>
+                        <div class="book-genre">Education</div>
+                        <a href="#" class="btn">Borrow</a>
+                        <a href="#" class="btn btn-danger">Remove from Favorites</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Digital Library System. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Renew book functionality
+        function renewBook(bookTitle, button) {
+            if (button.disabled) return;
+            
+            const originalText = button.textContent;
+            button.textContent = 'Renewing...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                // Calculate new due date (14 days from now)
+                const newDueDate = new Date();
+                newDueDate.setDate(newDueDate.getDate() + 14);
+                const formattedDate = newDueDate.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+                
+                // Update due date display
+                const bookCard = button.closest('.book-card');
+                const dueDateElement = bookCard.querySelector('.book-due-date');
+                if (dueDateElement) {
+                    dueDateElement.textContent = `Due Date: ${formattedDate}`;
+                    dueDateElement.style.color = '#4CAF50';
+                }
+                
+                showMessage(`"${bookTitle}" has been renewed! New due date: ${formattedDate}`, 'success');
+                button.textContent = 'Renewed';
+                button.className = 'btn btn-success';
+            }, 1500);
+        }
+        
+        // Return book functionality
+        function returnBook(bookTitle, button) {
+            if (button.disabled) return;
+            
+            const originalText = button.textContent;
+            button.textContent = 'Returning...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                // Remove book from borrowed section
+                const bookCard = button.closest('.book-card');
+                bookCard.style.opacity = '0.5';
+                bookCard.style.pointerEvents = 'none';
+                
+                // Update buttons
+                button.textContent = 'Returned';
+                button.className = 'btn btn-success';
+                
+                const renewBtn = bookCard.querySelector('.btn:not(.btn-secondary)');
+                if (renewBtn) {
+                    renewBtn.style.display = 'none';
+                }
+                
+                showMessage(`"${bookTitle}" has been successfully returned!`, 'success');
+                
+                // Move to history after 2 seconds
+                setTimeout(() => {
+                    bookCard.style.display = 'none';
+                    updateBorrowedCount();
+                }, 2000);
+            }, 1500);
+        }
+        
+        // Borrow Again functionality
+        function borrowAgain(bookTitle, button) {
+            if (button.disabled) return;
+            
+            const originalText = button.textContent;
+            button.textContent = 'Processing...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                showMessage(`"${bookTitle}" has been borrowed again!`, 'success');
+                button.textContent = 'Borrowed';
+                button.className = 'btn btn-success';
+                
+                // Add to borrowed count
+                updateBorrowedCount();
+            }, 1500);
+        }
+        
+        // Remove from Favorites functionality
+        function removeFromFavorites(bookTitle, button) {
+            if (button.disabled) return;
+            
+            const originalText = button.textContent;
+            button.textContent = 'Removing...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                // Remove book card with animation
+                const bookCard = button.closest('.book-card');
+                bookCard.style.transition = 'all 0.3s ease';
+                bookCard.style.transform = 'translateX(-100%)';
+                bookCard.style.opacity = '0';
+                
+                showMessage(`"${bookTitle}" removed from favorites`, 'info');
+                
+                // Remove completely after animation
+                setTimeout(() => {
+                    bookCard.remove();
+                }, 300);
+            }, 1000);
+        }
+        
+        // Show message function
+        function showMessage(message, type = 'info') {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.position = 'fixed';
+            alert.style.top = '20px';
+            alert.style.right = '20px';
+            alert.style.zIndex = '1000';
+            alert.style.maxWidth = '400px';
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+        
+        // Update borrowed count
+        function updateBorrowedCount() {
+            const borrowedBooks = document.querySelectorAll('#borrowed-section .book-card:not([style*="display: none"])').length;
+            // Update any count displays if needed
+        }
+        
+        // Add click handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check login status first
+            updateLoginStatus();
+            
+            // Renew buttons
+            document.querySelectorAll('a.btn').forEach(button => {
+                if (button.textContent === 'Renew') {
+                    button.onclick = function(e) {
+                        e.preventDefault();
+                        const bookCard = this.closest('.book-card');
+                        const bookTitle = bookCard.querySelector('.book-title').textContent;
+                        renewBook(bookTitle, this);
+                    };
+                }
+                
+                // Return buttons
+                if (button.textContent === 'Return') {
+                    button.onclick = function(e) {
+                        e.preventDefault();
+                        const bookCard = this.closest('.book-card');
+                        const bookTitle = bookCard.querySelector('.book-title').textContent;
+                        returnBook(bookTitle, this);
+                    };
+                }
+                
+                // Borrow Again buttons
+                if (button.textContent === 'Borrow Again') {
+                    button.onclick = function(e) {
+                        e.preventDefault();
+                        const historyItem = this.closest('.history-item');
+                        const bookTitle = historyItem.querySelector('h3').textContent;
+                        borrowAgain(bookTitle, this);
+                    };
+                }
+                
+                // Remove from Favorites buttons
+                if (button.textContent === 'Remove from Favorites') {
+                    button.onclick = function(e) {
+                        e.preventDefault();
+                        const bookCard = this.closest('.book-card');
+                        const bookTitle = bookCard.querySelector('.book-title').textContent;
+                        removeFromFavorites(bookTitle, this);
+                    };
+                }
+                
+                // Borrow buttons in favorites
+                if (button.textContent === 'Borrow' && button.closest('#favorites-section')) {
+                    button.onclick = function(e) {
+                        e.preventDefault();
+                        const bookCard = this.closest('.book-card');
+                        const bookTitle = bookCard.querySelector('.book-title').textContent;
+                        borrowAgain(bookTitle, this);
+                    };
+                }
+            });
+        });
+        
+        // Check login status and update UI
+        function updateLoginStatus() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const username = sessionStorage.getItem('loggedInUser');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (isLoggedIn === 'true' && username) {
+                // Update dropdown to show username
+                userDropdown.textContent = username;
+                
+                // Add logout functionality
+                const logoutLink = document.getElementById('logoutLink');
+                logoutLink.onclick = function(e) {
+                    e.preventDefault();
+                    logout();
+                };
+            } else {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            // Clear session storage
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('loggedInUser');
+            
+            // Show logout message
+            showMessage('Logged out successfully!', 'info');
+            
+            // Redirect to login page after a short delay
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

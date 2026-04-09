@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Book Reader - Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .reader-container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-top: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .reader-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F1F0FB;
+        }
+        
+        .book-title-display {
+            font-size: 24px;
+            color: #7E69AB;
+            font-weight: bold;
+        }
+        
+        .reader-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .reader-content {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 5px;
+            min-height: 500px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .reader-content h2 {
+            color: #7E69AB;
+            margin-bottom: 15px;
+            margin-top: 30px;
+        }
+        
+        .reader-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .page-info {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .reading-progress {
+            background-color: #F1F0FB;
+            height: 4px;
+            border-radius: 2px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: #7E69AB;
+            height: 100%;
+            width: 35%;
+            transition: width 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .reader-container {
+                padding: 15px;
+                margin: 10px;
+            }
+            
+            .reader-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .reader-content {
+                padding: 20px;
+                font-size: 14px;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Digital Library</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="ebooks.html">E-Books</a></li>
+                    <li><a href="my_collection.html">My Collection</a></li>
+                    <li><a href="transactions.html">Transactions</a></li>
+                    <li class="dropdown">
+                        <a href="#">User</a>
+                        <div class="dropdown-content">
+                            <a href="profile.html">Profile</a>
+                            <a href="login.html">Login</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        
+        <div class="reader-container">
+            <div class="reader-header">
+                <div class="book-title-display" id="bookTitle">Loading Book...</div>
+                <div class="reader-controls">
+                    <button class="btn btn-small" onclick="adjustFontSize(-1)">A-</button>
+                    <button class="btn btn-small" onclick="adjustFontSize(1)">A+</button>
+                    <button class="btn btn-small btn-secondary" onclick="toggleTheme()">Theme</button>
+                    <a href="ebooks.html" class="btn btn-small">Close Reader</a>
+                </div>
+            </div>
+            
+            <div class="reading-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="reader-content" id="readerContent">
+                <h2>Chapter 1: Introduction</h2>
+                <p>Welcome to this digital reading experience. The content displayed here represents what users experience when reading an e-book through our digital library system.</p>
+                
+                <p>The digital revolution has transformed how we access and consume information. Books, once confined to physical pages, now flow freely through digital channels, reaching readers across the globe in an instant. This accessibility has democratized knowledge and opened new possibilities for learning and entertainment.</p>
+                
+                <h2>Chapter 2: The Digital Age</h2>
+                <p>We live in an era where information is at our fingertips. The transition from physical to digital media has not only changed how we read but also how we think about reading itself. The convenience of carrying an entire library in a single device has revolutionized the reading habits of millions.</p>
+                
+                <p>Digital books offer numerous advantages over their physical counterparts. They are portable, searchable, and often more affordable. The ability to adjust font sizes, highlight passages, and look up definitions instantly has made reading more accessible to people with different needs and preferences.</p>
+                
+                <h2>Chapter 3: The Future of Reading</h2>
+                <p>As technology continues to evolve, so does the reading experience. Interactive elements, multimedia integration, and adaptive learning technologies are shaping the future of digital books. The boundaries between reading and other forms of media consumption are becoming increasingly blurred.</p>
+                
+                <p>Artificial intelligence is beginning to play a role in how we discover and engage with content. Personalized recommendations, adaptive difficulty levels, and intelligent summarization are just the beginning of what's possible in the next generation of digital reading platforms.</p>
+                
+                <h2>Chapter 4: Conclusion</h2>
+                <p>The journey from physical books to digital libraries has been transformative, yet the essence of reading remains unchanged. Whether on paper or screen, the power of written words to educate, entertain, and inspire continues to shape human civilization.</p>
+                
+                <p>As we embrace these new technologies, it's important to remember that the goal is not to replace the traditional reading experience but to enhance it, making knowledge more accessible and engaging for everyone, regardless of their location or circumstances.</p>
+            </div>
+            
+            <div class="page-info">Page 1 of 5</div>
+            
+            <div class="navigation-buttons">
+                <button class="btn btn-small" disabled>Previous Page</button>
+                <button class="btn btn-small" onclick="nextPage()">Next Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Digital Library System. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Get book title from URL parameter
+        function getBookTitle() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const title = urlParams.get('title');
+            return title || 'E-Book';
+        }
+        
+        // Set book title on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookTitle = getBookTitle();
+            document.getElementById('bookTitle').textContent = bookTitle;
+            document.title = `${bookTitle} - Digital Library Reader`;
+        });
+        
+        // Font size adjustment
+        let currentFontSize = 16;
+        function adjustFontSize(change) {
+            currentFontSize += change;
+            currentFontSize = Math.max(12, Math.min(24, currentFontSize));
+            document.getElementById('readerContent').style.fontSize = currentFontSize + 'px';
+        }
+        
+        // Theme toggle
+        let isDarkTheme = false;
+        function toggleTheme() {
+            isDarkTheme = !isDarkTheme;
+            const readerContent = document.getElementById('readerContent');
+            if (isDarkTheme) {
+                readerContent.style.backgroundColor = '#2d2d2d';
+                readerContent.style.color = '#f0f0f0';
+            } else {
+                readerContent.style.backgroundColor = '#f9f9f9';
+                readerContent.style.color = '#333';
+            }
+        }
+        
+        // Page navigation
+        let currentPage = 1;
+        const totalPages = 5;
+        
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePageDisplay();
+            }
+        }
+        
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePageDisplay();
+            }
+        }
+        
+        function updatePageDisplay() {
+            document.querySelector('.page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+            document.getElementById('progressBar').style.width = (currentPage / totalPages * 100) + '%';
+            
+            // Update navigation buttons
+            const prevBtn = document.querySelector('.navigation-buttons button:first-child');
+            const nextBtn = document.querySelector('.navigation-buttons button:last-child');
+            
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+            
+            if (currentPage === 1) {
+                prevBtn.textContent = 'Previous Page';
+                prevBtn.disabled = true;
+            } else {
+                prevBtn.textContent = 'Previous Page';
+                prevBtn.disabled = false;
+                prevBtn.onclick = previousPage;
+            }
+            
+            if (currentPage === totalPages) {
+                nextBtn.textContent = 'End of Book';
+                nextBtn.disabled = true;
+            } else {
+                nextBtn.textContent = 'Next Page';
+                nextBtn.disabled = false;
+                nextBtn.onclick = nextPage;
+            }
+        }
+        
+        // Initialize page display
+        updatePageDisplay();
+    </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Books - Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Digital Library</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="books.html" class="active">Books</a></li>
+                    <li><a href="ebooks.html">E-Books</a></li>
+                    <li><a href="my_collection.html">My Collection</a></li>
+                    <li><a href="transactions.html">Transactions</a></li>
+                    <li class="dropdown">
+                        <a href="#" id="userDropdown">User</a>
+                        <div class="dropdown-content">
+                            <a href="profile.html">Profile</a>
+                            <a href="#" id="logoutLink">Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        
+        <h1>Available Books</h1>
+
+        <!-- Search form -->
+        <form action="#" method="get" class="search-form">
+            <input type="text" name="search" placeholder="Search by title, author, or ISBN" class="form-control">
+            
+            <select name="genre" class="form-control">
+                <option value="">All Genres</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Science">Science</option>
+                <option value="Technology">Technology</option>
+                <option value="History">History</option>
+            </select>
+            
+            <button type="submit" class="btn">Search</button>
+            <a href="books.html" class="btn">Clear</a>
+        </form>
+
+        <!-- Genre tabs for quick filtering -->
+        <div class="tabs">
+            <button class="tab active" onclick="window.location='books.html'">All</button>
+            <button class="tab" onclick="window.location='books.html?genre=Fiction'">Fiction</button>
+            <button class="tab" onclick="window.location='books.html?genre=Non-Fiction'">Non-Fiction</button>
+            <button class="tab" onclick="window.location='books.html?genre=Science'">Science</button>
+            <button class="tab" onclick="window.location='books.html?genre=Technology'">Technology</button>
+            <button class="tab" onclick="window.location='books.html?genre=History'">History</button>
+        </div>
+
+        <!-- Books listing -->
+        <div class="books-grid">
+            <div class="book-card">
+                <div class="book-img">
+                    <img src="https://picsum.photos/seed/fiction-book1/200/300.jpg" alt="The Great Adventure">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">The Great Adventure</div>
+                    <div class="book-author">by Sarah Johnson</div>
+                    <div class="book-genre">Fiction</div>
+                    <div class="book-format">Format: Hardcover</div>
+                    <a href="#" class="btn">Borrow</a>
+                </div>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-img">
+                    <img src="https://picsum.photos/seed/nonfiction-book2/200/300.jpg" alt="Mindful Living">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Mindful Living</div>
+                    <div class="book-author">by Michael Chen</div>
+                    <div class="book-genre">Non-Fiction</div>
+                    <div class="book-format">Format: Paperback</div>
+                    <a href="#" class="btn">Borrow</a>
+                </div>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-img">
+                    <img src="https://picsum.photos/seed/science-book3/200/300.jpg" alt="Quantum Physics">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Quantum Physics</div>
+                    <div class="book-author">by Dr. Emily Watson</div>
+                    <div class="book-genre">Science</div>
+                    <div class="book-format">Format: Hardcover</div>
+                    <a href="#" class="btn">Borrow</a>
+                </div>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-img">
+                    <img src="https://picsum.photos/seed/history-book4/200/300.jpg" alt="Ancient Civilizations">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Ancient Civilizations</div>
+                    <div class="book-author">by Robert Martinez</div>
+                    <div class="book-genre">History</div>
+                    <div class="book-format">Format: Paperback</div>
+                    <a href="#" class="btn">Borrow</a>
+                </div>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-img">
+                    <img src="https://picsum.photos/seed/tech-book5/200/300.jpg" alt="AI Revolution">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">AI Revolution</div>
+                    <div class="book-author">by Alex Thompson</div>
+                    <div class="book-genre">Technology</div>
+                    <div class="book-format">Format: Hardcover</div>
+                    <button class="btn" disabled>Out of Stock</button>
+                </div>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-img">
+                    <img src="https://picsum.photos/seed/mystery-book6/200/300.jpg" alt="Midnight Mystery">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Midnight Mystery</div>
+                    <div class="book-author">by Jessica Lee</div>
+                    <div class="book-genre">Mystery</div>
+                    <div class="book-format">Format: Paperback</div>
+                    <a href="#" class="btn">Borrow</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Digital Library System. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Borrow book functionality
+        function borrowBook(bookTitle, button) {
+            // Prevent multiple clicks
+            if (button.disabled) return;
+            
+            // Show loading state
+            const originalText = button.textContent;
+            button.textContent = 'Processing...';
+            button.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Show success message
+                showMessage(`"${bookTitle}" has been successfully borrowed!`, 'success');
+                
+                // Update button state
+                button.textContent = 'Borrowed';
+                button.className = 'btn btn-success';
+                button.onclick = null;
+                
+                // Update book availability in UI
+                const bookCard = button.closest('.book-card');
+                const formatInfo = bookCard.querySelector('.book-format');
+                if (formatInfo) {
+                    formatInfo.innerHTML = '<span style="color: #4CAF50;">Borrowed by you</span>';
+                }
+            }, 1500);
+        }
+        
+        // Show message function
+        function showMessage(message, type = 'info') {
+            // Remove existing messages
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            // Create new alert
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.position = 'fixed';
+            alert.style.top = '20px';
+            alert.style.right = '20px';
+            alert.style.zIndex = '1000';
+            alert.style.maxWidth = '400px';
+            
+            document.body.appendChild(alert);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+        
+        // Add click handlers to all borrow buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check login status first
+            updateLoginStatus();
+            
+            const borrowButtons = document.querySelectorAll('a.btn');
+            borrowButtons.forEach(button => {
+                if (button.textContent === 'Borrow') {
+                    button.onclick = function(e) {
+                        e.preventDefault();
+                        const bookCard = this.closest('.book-card');
+                        const bookTitle = bookCard.querySelector('.book-title').textContent;
+                        borrowBook(bookTitle, this);
+                    };
+                }
+            });
+        });
+        
+        // Check login status and update UI
+        function updateLoginStatus() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const username = sessionStorage.getItem('loggedInUser');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (isLoggedIn === 'true' && username) {
+                // Update dropdown to show username
+                userDropdown.textContent = username;
+                
+                // Add logout functionality
+                const logoutLink = document.getElementById('logoutLink');
+                logoutLink.onclick = function(e) {
+                    e.preventDefault();
+                    logout();
+                };
+            } else {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            // Clear session storage
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('loggedInUser');
+            
+            // Show logout message
+            showMessage('Logged out successfully!', 'info');
+            
+            // Redirect to login page after a short delay
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
